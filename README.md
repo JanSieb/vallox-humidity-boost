@@ -17,7 +17,7 @@ Der ESP überwacht die von der Vallox bereitgestellte relative Luftfeuchtigkeit.
 - Erneute BOOST-Aktivierung bei einem weiteren Feuchtigkeitsanstieg während der Erholungsphase
 - Weboberfläche mit aktuellem Status, Diagnosewerten und Verlauf
 - Verlauf von relativer Luftfeuchtigkeit und Lüfterleistung (24-Stunden-Ringpuffer im RAM)
-- Automatischer täglicher Neustart um 00:05 Uhr (lokale deutsche Zeit)
+- Automatischer täglicher Neustart um 00:05 Uhr (lokale deutsche Zeit, sofern die Systemzeit synchronisiert ist)
 
 ## Funktionsprinzip
 
@@ -58,7 +58,7 @@ Andere Vallox-Geräte oder Firmwarestände können abweichende Register, Protoko
 
 Eine Schritt-für-Schritt-Anleitung für Arduino IDE, WLAN-Einrichtung und Vallox-Verbindung steht in [Installation und Inbetriebnahme](docs/installation.md).
 
-Die wichtigsten Einstellungen und ihre Bedeutung sind in [Konfiguration](docs/configuration.md) beschrieben.
+Die wichtigsten Einstellungen und ihre Bedeutung sind in [Konfiguration](docs/configuration.md) beschrieben. Eine praktische Abnahme-Checkliste steht unter [Tests](docs/testing.md).
 
 ## Weboberfläche
 
@@ -119,6 +119,7 @@ docs/
   security.md           Sicherheit, Grenzen und Teststatus
 
 CHANGELOG.md            Änderungen am Projekt
+CONTRIBUTING.md         Hinweise für Beiträge
 ```
 
 ## Lizenz
