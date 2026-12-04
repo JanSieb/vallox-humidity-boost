@@ -6,13 +6,13 @@ Die aktuelle Firmware stellt eine Weboberfläche auf HTTP-Port 80 bereit.
 
 **Derzeit gibt es keine Benutzeranmeldung und keine HTTPS-Verschlüsselung.** Wer Zugriff auf die Weboberfläche im lokalen Netzwerk hat, kann auch die dort angebotenen Steuerungsfunktionen aufrufen.
 
-Der Setup-Access-Point ist ebenfalls derzeit offen und nicht mit einem WLAN-Passwort geschützt.
+Der Setup-Access-Point ist ebenfalls derzeit offen und nicht mit einem WLAN-Passwort geschützt. Zusätzlich startet die aktuelle Firmware im Normalbetrieb einen Access-Point namens `Vallox-Boot`, ebenfalls ohne Passwort. Dieser wird in der aktuellen Implementierung für WLAN-Verbindungsversuche gestartet und nicht ausdrücklich wieder abgeschaltet. Er kann daher auch im Normalbetrieb sichtbar sein.
 
 Daraus folgen diese Empfehlungen:
 
 - Den ESP nur in einem vertrauenswürdigen Heimnetz betreiben.
 - Das Heim-WLAN selbst mit einem sicheren Passwort schützen.
-- Den Setup-Access-Point nur während der Einrichtung verwenden.
+- Beachten, dass neben dem Setup-AP auch `Vallox-Boot` im Normalbetrieb als offener Access-Point sichtbar sein kann. Das ist eine bekannte Einschränkung des aktuellen Entwicklungsstands.
 - Keine Portweiterleitung aus dem Internet auf den ESP einrichten.
 - Den ESP nicht in ein öffentliches oder untrusted WLAN aufnehmen.
 - Vor Weitergabe an Dritte gespeicherte WLAN-Zugangsdaten und Vallox-IP löschen.
@@ -48,7 +48,7 @@ Die Funkreichweite muss am endgültigen Montageort geprüft werden. Eine zuverl�
 
 - Bisher nur eine Vallox-Modell-/Firmwarekombination praktisch erprobt.
 - Keine Authentifizierung und kein HTTPS.
-- Setup-Access-Point ohne Passwort.
+- Setup-Access-Point und temporärer `Vallox-Boot`-Access-Point ohne Passwort; letzterer wird derzeit im Normalbetrieb nicht ausdrücklich abgeschaltet.
 - Diagrammverlauf nur im RAM, maximal 24 Stunden.
 - mDNS-Adresse `vallox-boost.local` wird nicht von jedem Netzwerk oder Endgerät zuverlässig unterstützt; die IP-Adresse kann als Alternative verwendet werden.
 - WLAN-Reichweite des ESP32-C3 Super Mini ohne externe Antenne muss vor Ort geprüft werden.
