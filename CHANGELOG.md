@@ -1,0 +1,24 @@
+# Changelog
+
+Änderungen am Projekt werden hier zusammengefasst.
+
+## Unreleased
+
+- Neues öffentliches Repository `JanSieb/vallox-humidity-boost` angelegt.
+- Aktuellen ESP32-C3-Firmwarestand aus dem Branch `esp32-vallox-boost` des Entwicklungsrepositorys übernommen.
+- Erste Projekt-, Installations-, Konfigurations-, Hardware- und Sicherheitshinweise ergänzt.
+
+## Firmware-Entwicklungsstand
+
+Die Firmware enthält unter anderem:
+
+- WLAN-Setup-Access-Point und persistente WLAN-Konfiguration
+- mDNS-Adresse `vallox-boost.local`
+- Vallox-Suche und manuelle IP-Konfiguration
+- Feuchtigkeitsbasierte BOOST-Steuerung mit NORMAL-, BOOST- und RECOVERY-Zuständen
+- Verifikation von Vallox-Profiländerungen und Wiederholungsversuche
+- Wiederherstellung des vorherigen Vallox-Profils
+- Schutz gegen externe Profiländerungen während BOOST
+- NTP-Systemzeit und täglichen Neustart
+- 24-Stunden-Diagramm mit relativer Luftfeuchtigkeit und Lüfterleistung
+- manuelle BOOST-/HOME-Diagnosefunktionen
