@@ -2282,16 +2282,13 @@ bool connectToWiFi()
 
     if (setupMode) {
 
+        // Während der Einrichtung muss der Setup-AP erreichbar bleiben.
         WiFi.mode(WIFI_AP_STA);
 
     } else {
 
-        WiFi.mode(WIFI_AP_STA);
-
-        String bootApName = "Vallox-Boot";
-        WiFi.softAP(bootApName.c_str());
-
-        delay(1000);
+        // Im Normalbetrieb ausschließlich als WLAN-Client arbeiten.
+        WiFi.mode(WIFI_STA);
     }
 
     Serial.println();
@@ -2324,12 +2321,9 @@ bool connectToWiFi()
             WiFi.mode(WIFI_OFF);
             delay(250);
 
-            WiFi.mode(WIFI_AP_STA);
+            // Im Normalbetrieb nur die WLAN-Client-Schnittstelle starten.
+            WiFi.mode(WIFI_STA);
             delay(250);
-
-            // Temporären Boot-AP wieder starten
-            String bootApName = "Vallox-Boot";
-            WiFi.softAP(bootApName.c_str());
 
         } else if (setupMode) {
 
@@ -4041,6 +4035,7 @@ void handleSave()
         dnsServer.stop();
 
         WiFi.softAPdisconnect(true);
+        WiFi.mode(WIFI_STA);
 
         setupMode = false;
 
