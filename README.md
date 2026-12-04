@@ -108,7 +108,8 @@ Die Firmware wurde nicht für sicherheitskritische Lüftungs- oder Brandschutzfu
 
 ```text
 firmware/
-  ValloxBoost.ino       ESP32-Firmware
+  ValloxBoost/
+    ValloxBoost.ino     ESP32-Firmware
 
 hardware/
   hardware.md           Hardwareübersicht
