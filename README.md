@@ -73,7 +73,7 @@ Beim ersten Start oder wenn keine gültigen WLAN-Daten gespeichert sind, stellt 
 - WLAN-Name: `Vallox-Setup-<Gerätekennung>`
 - Setup-Adresse: `http://192.168.4.1`
 
-Die Access-Points sind derzeit **nicht durch ein WLAN-Passwort geschützt**. Zusätzlich zum Setup-AP startet die aktuelle Firmware im Normalbetrieb einen offenen Access-Point namens `Vallox-Boot` für WLAN-Verbindungsversuche. Hinweise dazu stehen unter [Sicherheit und Grenzen](docs/security.md).
+Der Setup-Access-Point ist derzeit **nicht durch ein WLAN-Passwort geschützt** und nur während der Einrichtung aktiv. Im Normalbetrieb arbeitet der ESP ausschließlich als WLAN-Client. Hinweise dazu stehen unter [Sicherheit und Grenzen](docs/security.md).
 
 ## Standardwerte
 
