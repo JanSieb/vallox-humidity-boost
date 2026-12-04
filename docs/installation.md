@@ -28,7 +28,7 @@ Die übrigen verwendeten Bibliotheken gehören zum ESP32-Arduino-Core beziehungs
 2. Unterstützung für ESP32-Boards über den Boardverwalter installieren.
 3. Als Board **ESP32C3 Dev Module** auswählen.
 4. Die Bibliothek **ArduinoWebsockets** installieren.
-5. Die Datei `firmware/ValloxBoost.ino` öffnen.
+5. Die Datei Den Sketch-Ordner `firmware/ValloxBoost/` öffnen beziehungsweise die darin liegende Datei `ValloxBoost.ino` in der Arduino IDE öffnen.
 
 Die verwendeten Board-Einstellungen können je nach ESP32-C3-Platinenrevision und Arduino-Core-Version variieren. Wenn ein Upload nicht funktioniert, zuerst USB-Kabel, Port und Boot-Modus der Platine prüfen.
 
