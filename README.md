@@ -1,0 +1,126 @@
+# Vallox Humidity BOOST
+
+Ein ESP32-basierter Feuchtigkeits-Controller für kompatible Vallox-Lüftungsanlagen.
+
+Der ESP überwacht die von der Vallox bereitgestellte relative Luftfeuchtigkeit. Erkennt er einen deutlichen Anstieg gegenüber einer vorherigen Vergleichshistorie, schaltet er die Lüftung auf **BOOST**. Sinkt die Feuchtigkeit wieder ausreichend, stellt er das zuvor aktive Lüftungsprofil wieder her.
+
+> **Projektstatus:** Funktionsfähiger Entwicklungsstand. Die Firmware wurde auf einem ESP32-C3 Super Mini zusammen mit einer Vallox ValloPlus 350 MV (Software 3.1.6) erprobt. Weitere Vallox-Modelle und unterschiedliche WLAN-/Router-Konfigurationen sind noch nicht systematisch getestet.
+
+## Funktionen
+
+- WLAN-Einrichtung über einen eigenen Setup-Access-Point
+- WLAN-Zugangsdaten und Vallox-IP dauerhaft im ESP32 speichern
+- Vallox im lokalen Netzwerk suchen oder IP-Adresse manuell eintragen
+- Kommunikation mit der Vallox über das lokale Netzwerk
+- Automatische BOOST-Aktivierung bei einem konfigurierbaren Feuchtigkeitsanstieg
+- Wiederherstellung des zuvor aktiven Vallox-Profils
+- Erneute BOOST-Aktivierung bei einem weiteren Feuchtigkeitsanstieg während der Erholungsphase
+- Weboberfläche mit aktuellem Status, Diagnosewerten und Verlauf
+- Verlauf von relativer Luftfeuchtigkeit und Lüfterleistung (24-Stunden-Ringpuffer im RAM)
+- Automatischer täglicher Neustart um 00:05 Uhr (lokale deutsche Zeit)
+
+## Funktionsprinzip
+
+1. Der ESP fragt in einem konfigurierbaren Intervall Messwerte von der Vallox ab.
+2. In NORMAL wird aus den vorherigen Messwerten eine Vergleichsfeuchte gebildet.
+3. Überschreitet die aktuelle Feuchte die Vergleichsfeuchte um die eingestellte Einschaltschwelle, wird die Vergleichsfeuchte als BOOST-Referenz eingefroren und BOOST eingeschaltet.
+4. Während BOOST wird die Referenz nicht durch die erhöhten Messwerte verschoben.
+5. Sobald die Feuchte auf die Ausschaltgrenze zurückgeht, wird das zuvor aktive Vallox-Profil wiederhergestellt.
+6. Während RECOVERY bleibt die ursprüngliche Referenz erhalten. Ein neuer deutlicher Feuchtigkeitssprung kann BOOST erneut auslösen.
+
+Der Controller kommuniziert über das Netzwerk mit der Vallox. Es ist keine Änderung an der Vallox-Hardware vorgesehen. Der ESP schreibt allerdings aktiv Lüftungsprofile und ist damit ein Steuergerät, nicht nur ein passiver Sensor.
+
+## Hardware
+
+Der bisher erprobte Aufbau besteht aus:
+
+- ESP32-C3 Super Mini (WLAN, ohne externe Antenne)
+- USB-Netzteil und passendes USB-Kabel
+- Vallox-Lüftungsanlage im selben lokalen Netzwerk
+
+Ein Gehäuse ist optional. Bei der Auswahl eines Gehäuses müssen die konkrete Platinenrevision, die USB-Buchse und die Zugänglichkeit zum Reset-/Boot-Taster berücksichtigt werden.
+
+Details: [Hardware und Gehäuse](hardware/hardware.md).
+
+## Kompatibilität
+
+**Bisher praktisch erprobt:**
+
+- Vallox ValloPlus 350 MV
+- Vallox-Software 3.1.6
+- ESP32-C3 Super Mini
+- Arduino-ESP32 Core 3.3.7
+- ArduinoWebsockets 0.5.4
+
+Andere Vallox-Geräte oder Firmwarestände können abweichende Register, Protokollantworten oder Funktionen haben. Kompatibilität ist daher nicht zugesichert und muss vor einem produktiven Einsatz geprüft werden.
+
+## Installation
+
+Eine Schritt-für-Schritt-Anleitung für Arduino IDE, WLAN-Einrichtung und Vallox-Verbindung steht in [Installation und Inbetriebnahme](docs/installation.md).
+
+Die wichtigsten Einstellungen und ihre Bedeutung sind in [Konfiguration](docs/configuration.md) beschrieben.
+
+## Weboberfläche
+
+Im Normalbetrieb ist die Oberfläche über mDNS erreichbar:
+
+`http://vallox-boost.local/`
+
+Je nach Netzwerk und Endgerät funktioniert mDNS nicht überall zuverlässig. In diesem Fall kann die im Router angezeigte IP-Adresse des ESP direkt im Browser verwendet werden.
+
+Beim ersten Start oder wenn keine gültigen WLAN-Daten gespeichert sind, stellt der ESP einen eigenen Setup-Access-Point bereit:
+
+- WLAN-Name: `Vallox-Setup-<Gerätekennung>`
+- Setup-Adresse: `http://192.168.4.1`
+
+Der Setup-Access-Point ist derzeit **nicht durch ein WLAN-Passwort geschützt**. Hinweise dazu stehen unter [Sicherheit und Grenzen](docs/security.md).
+
+## Standardwerte
+
+| Einstellung | Standardwert | Zulässiger Bereich |
+|---|---:|---:|
+| BOOST-Einschaltschwelle | +5,0 % rF | +1,0 bis +15,0 |
+| BOOST-Ausschaltschwelle | +1,0 % rF | 0,0 bis +10,0 |
+| Messintervall | 60 Sekunden | 10 bis 600 Sekunden |
+| Vergleichshistorie | 15 Minuten | 5 bis 60 Minuten |
+
+Die Einschaltschwelle muss größer als die Ausschaltschwelle sein.
+
+## Verlauf und Datenhaltung
+
+- Der Diagrammverlauf enthält relative Luftfeuchtigkeit und Lüfterleistung.
+- Die Messwerte werden im ESP zu Minutenwerten zusammengefasst.
+- Der Verlauf umfasst maximal 24 Stunden und liegt ausschließlich im RAM.
+- Nach einem Neustart beginnt der Diagrammverlauf daher neu.
+- WLAN-Daten, Vallox-IP und BOOST-Konfiguration werden dagegen dauerhaft im nichtflüchtigen Speicher des ESP32 abgelegt.
+
+## Sicherheit und wichtige Hinweise
+
+Bitte vor dem Einsatz lesen: [Sicherheit und Grenzen](docs/security.md).
+
+Insbesondere besitzt die aktuelle Weboberfläche keine Benutzeranmeldung und keine HTTPS-Verschlüsselung. Jeder, der Zugriff auf das Setup-WLAN beziehungsweise auf die Weboberfläche im Heimnetz hat, kann die angebotenen Steuerungsfunktionen aufrufen.
+
+Der ESP sollte deshalb nur in einem vertrauenswürdigen, ausreichend abgesicherten lokalen Netzwerk betrieben werden. Der offene Setup-Access-Point sollte nur während der Einrichtung erreichbar sein.
+
+Die Firmware wurde nicht für sicherheitskritische Lüftungs- oder Brandschutzfunktionen entwickelt. Bestehende Schutz- und Sicherheitsfunktionen der Lüftungsanlage dürfen nicht ersetzt oder beeinträchtigt werden.
+
+## Projektstruktur
+
+```text
+firmware/
+  ValloxBoost.ino       ESP32-Firmware
+
+hardware/
+  hardware.md           Hardwareübersicht
+
+docs/
+  installation.md       Installation und Inbetriebnahme
+  configuration.md      BOOST-Einstellungen
+  security.md           Sicherheit, Grenzen und Teststatus
+
+CHANGELOG.md            Änderungen am Projekt
+```
+
+## Lizenz
+
+Für dieses Repository ist derzeit noch keine Open-Source-Lizenz festgelegt. Bis zur Auswahl und Ergänzung einer Lizenz gelten die üblichen urheberrechtlichen Bestimmungen. Bitte nicht davon ausgehen, dass der Code bereits zur Weiterverwendung oder Weiterverbreitung freigegeben ist.
