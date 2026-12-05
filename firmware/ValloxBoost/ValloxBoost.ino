@@ -3115,7 +3115,14 @@ void handleStatus()
     float nextLimit = NAN;
     const char* nextLimitLabel = "";
 
-    if (!isnan(average)) {
+    if (boostState == BOOST_RECOVERY && boostRestartLocked) {
+
+        nextLimit = floor(
+            boostReferenceHumidity + boostConfig.offThreshold
+        );
+        nextLimitLabel = "Sperre lösen bei";
+
+    } else if (!isnan(average)) {
 
         if (boostState == BOOST_NORMAL) {
 
@@ -3139,17 +3146,13 @@ void handleStatus()
 
         } else if (boostState == BOOST_RECOVERY) {
 
-            if (boostRestartLocked) {
-                nextLimit = floor(
-                    boostReferenceHumidity + boostConfig.offThreshold
+            nextLimit =
+                ceil(
+                    boostReferenceHumidity +
+                    boostConfig.onThreshold
                 );
-                nextLimitLabel = "Sperre lösen bei";
-            } else {
-                nextLimit = ceil(
-                    boostReferenceHumidity + boostConfig.onThreshold
-                );
-                nextLimitLabel = "BOOST-Einschaltgrenze";
-            }
+
+            nextLimitLabel = "BOOST-Einschaltgrenze";
         }
     }
 
