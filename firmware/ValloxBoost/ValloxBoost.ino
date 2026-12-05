@@ -965,8 +965,7 @@ bool isHumidityHistoryReady()
 {
     cleanupHumidityHistory();
 
-    if (humidityHistoryCount < MINIMUM_HUMIDITY_SAMPLES ||
-        humidityHistoryCount < 2) {
+    if (humidityHistoryCount < MINIMUM_HUMIDITY_SAMPLES) {
         return false;
     }
 
