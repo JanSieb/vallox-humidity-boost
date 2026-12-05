@@ -5,6 +5,7 @@
 ## Unreleased
 
 - BOOST-Freigabe erst bei mindestens 5 erfolgreichen Messwerten und vollständiger zeitlicher Abdeckung der Vergleichshistorie.
+- Hauptseiten-Schaltfläche **END BOOST NOW** beendet einen laufenden BOOST und sperrt die automatische Wiedereinschaltung bis zur ursprünglichen Ausschaltschwelle.
 - Mindestanzahl über die globale Firmware-Konstante `MINIMUM_HUMIDITY_SAMPLES` änderbar.
 - Neues öffentliches Repository `JanSieb/vallox-humidity-boost` angelegt.
 - Aktuellen ESP32-C3-Firmwarestand aus dem Branch `esp32-vallox-boost` des Entwicklungsrepositorys übernommen.
