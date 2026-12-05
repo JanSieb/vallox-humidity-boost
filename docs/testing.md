@@ -31,6 +31,9 @@ Diese Checkliste ist für die Inbetriebnahme eines neuen ESP32 und für Tests na
 ## BOOST-Verhalten
 
 - [ ] NORMAL sammelt Messwerte und bildet die Vergleichsfeuchte
+- [ ] BOOST bleibt gesperrt, solange weniger als `MINIMUM_HUMIDITY_SAMPLES` erfolgreiche Messwerte vorliegen
+- [ ] BOOST bleibt gesperrt, solange die Messwerte den konfigurierten Vergleichszeitraum zeitlich noch nicht abdecken
+- [ ] Fehlgeschlagene Vallox-Abfragen werden nicht als Messwerte gezählt
 - [ ] BOOST wird erst oberhalb der konfigurierten Einschaltschwelle ausgelöst
 - [ ] Die Referenz bleibt während BOOST unverändert
 - [ ] Vallox wird auf BOOST geschaltet und der Profilwechsel wird per Readback geprüft
