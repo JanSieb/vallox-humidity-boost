@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- BOOST-Freigabe erst bei mindestens 5 erfolgreichen Messwerten und vollständiger zeitlicher Abdeckung der Vergleichshistorie.
+- Mindestanzahl über die globale Firmware-Konstante `MINIMUM_HUMIDITY_SAMPLES` änderbar.
 - Neues öffentliches Repository `JanSieb/vallox-humidity-boost` angelegt.
 - Aktuellen ESP32-C3-Firmwarestand aus dem Branch `esp32-vallox-boost` des Entwicklungsrepositorys übernommen.
 - Erste Projekt-, Installations-, Konfigurations-, Hardware- und Sicherheitshinweise ergänzt.
