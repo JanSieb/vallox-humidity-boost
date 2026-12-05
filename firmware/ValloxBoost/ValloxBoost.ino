@@ -851,8 +851,11 @@ void cleanupHumidityHistory()
 
     for (int i = 0; i < humidityHistoryCount; i++) {
 
+        // Ein zusätzliches Messintervall hält den Randwert fest,
+        // bis die Historie den gesamten Vergleichszeitraum abdeckt.
         unsigned long historyAgeMs =
-            boostConfig.historyMinutes * 60UL * 1000UL;
+            (boostConfig.historyMinutes * 60UL +
+             boostConfig.intervalSeconds) * 1000UL;
 
         if (now - humidityHistory[i].timestamp
             <= historyAgeMs) {
@@ -962,11 +965,8 @@ bool isHumidityHistoryReady()
 {
     cleanupHumidityHistory();
 
-    if (humidityHistoryCount < MINIMUM_HUMIDITY_SAMPLES) {
-        return false;
-    }
-
-    if (humidityHistoryCount < MINIMUM_HUMIDITY_SAMPLES) {
+    if (humidityHistoryCount < MINIMUM_HUMIDITY_SAMPLES ||
+        humidityHistoryCount < 2) {
         return false;
     }
 
@@ -988,7 +988,8 @@ bool isRecoveryHistoryRebuilt()
     // Die Recovery ist erst beendet, wenn wir tatsächlich
     // wieder eine vollständige Vergleichshistorie haben.
     // Es reicht NICHT, dass nur ein neuer Messwert vorhanden ist.
-    if (humidityHistoryCount < 2) {
+    if (humidityHistoryCount < MINIMUM_HUMIDITY_SAMPLES ||
+        humidityHistoryCount < 2) {
         return false;
     }
 
