@@ -1596,6 +1596,27 @@ void updateHumidityHistory()
     // NICHT Bestandteil der Referenz.
     float average = getHumidityAverage();
 
+    // Die manuelle Sperre muss auch dann geprüft werden, wenn die alte
+    // Vergleichshistorie inzwischen vollständig aus dem Zeitfenster gefallen ist.
+    if (boostState == BOOST_RECOVERY && boostRestartLocked) {
+        float lockReleaseLimit = floor(
+            boostReferenceHumidity + boostConfig.offThreshold
+        );
+
+        if (currentHumidity <= lockReleaseLimit) {
+            boostRestartLocked = false;
+            Serial.println();
+            Serial.println(">>> Ursprüngliche BOOST-Ausschaltschwelle unterschritten.");
+            Serial.println(">>> Wiedereinschaltsperre aufgehoben; RECOVERY läuft normal weiter.");
+        } else {
+            addHumiditySample(currentHumidity);
+            Serial.print(">>> Manuelle BOOST-Sperre aktiv bis höchstens ");
+            Serial.print(lockReleaseLimit, 0);
+            Serial.println(" % rF.");
+            return;
+        }
+    }
+
     Serial.println();
     Serial.println();
     Serial.println("=== Feuchte-Historie ===");
@@ -1828,26 +1849,6 @@ void updateHumidityHistory()
         // ====================================================
 
         else if (boostState == BOOST_RECOVERY) {
-
-            // Manuelle Abbruch-Sperre: alte Referenz bleibt maßgeblich.
-            if (boostRestartLocked) {
-                float lockReleaseLimit = floor(
-                    boostReferenceHumidity + boostConfig.offThreshold
-                );
-
-                if (currentHumidity <= lockReleaseLimit) {
-                    boostRestartLocked = false;
-                    Serial.println();
-                    Serial.println(">>> Ursprüngliche BOOST-Ausschaltschwelle unterschritten.");
-                    Serial.println(">>> Wiedereinschaltsperre aufgehoben; RECOVERY läuft normal weiter.");
-                } else {
-                    addHumiditySample(currentHumidity);
-                    Serial.print(">>> Manuelle BOOST-Sperre aktiv bis höchstens ");
-                    Serial.print(lockReleaseLimit, 0);
-                    Serial.println(" % rF.");
-                    return;
-                }
-            }
 
             // Die alte BOOST-Referenz bleibt auch während
             // RECOVERY die Entscheidungsbasis.
