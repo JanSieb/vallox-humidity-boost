@@ -54,6 +54,10 @@ Legt fest, über welchen zurückliegenden Zeitraum die Vergleichsfeuchte in NORM
 
 Zulässiger Einstellbereich: 5 bis 60 Minuten.
 
+Für eine gültige Vergleichshistorie müssen mindestens **5 erfolgreiche Messwerte** vorhanden sein. Zusätzlich müssen die Messwerte den gesamten eingestellten Vergleichszeitraum zeitlich abdecken. Fehlgeschlagene Vallox-Abfragen zählen nicht und verzögern daher den Aufbau der Historie.
+
+Die Mindestanzahl ist als globale Firmware-Konstante `MINIMUM_HUMIDITY_SAMPLES` definiert und kann im Quellcode angepasst werden. Sie ist keine Einstellung der Weboberfläche.
+
 Die Zahl der im RAM gehaltenen Messwerte wird aus Messintervall und Historienlänge berechnet und zusätzlich durch eine technische Obergrenze begrenzt.
 
 ## Zusammenhang der Einstellungen
