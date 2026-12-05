@@ -40,6 +40,12 @@ Diese Checkliste ist für die Inbetriebnahme eines neuen ESP32 und für Tests na
 - [ ] Eine externe Profiländerung während BOOST wird erkannt und BOOST bei weiter erfüllter Bedingung wiederhergestellt
 - [ ] Beim Erreichen der Ausschaltbedingung wird das vorherige Profil wiederhergestellt
 - [ ] Ein erneuter Feuchtigkeitssprung während RECOVERY kann BOOST erneut auslösen
+- [ ] **END BOOST NOW** stellt nach erfolgreichem Profil-Readback das vorherige Vallox-Profil wieder her
+- [ ] Während der manuellen Wiedereinschaltsperre wird BOOST auch bei weiterhin hoher Feuchte nicht erneut aktiviert
+- [ ] Die Sperre bleibt an die ursprüngliche Referenz und deren Ausschaltschwelle gebunden
+- [ ] Erst bei Erreichen/Unterschreiten der ursprünglichen Ausschaltschwelle wird die Sperre aufgehoben
+- [ ] Nach Aufhebung läuft RECOVERY normal weiter und kann bei einem neuen Feuchtesprung wieder BOOST auslösen
+- [ ] Wenn der Vallox-Profilwechsel beim Not-Aus nicht bestätigt wird, bleibt der bisherige BOOST-Zustand erhalten
 
 ## Verlauf und Neustart
 
