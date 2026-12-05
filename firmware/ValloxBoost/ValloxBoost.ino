@@ -137,6 +137,9 @@ BoostState boostState = BOOST_NORMAL;
 
 float boostReferenceHumidity = NAN;
 
+// Sperrt nach manuellem Abbruch den Neustart bis zur ursprünglichen Ausschaltschwelle.
+bool boostRestartLocked = false;
+
 unsigned long recoveryStartedAt = 0;
 
 enum ValloxProfile {
@@ -1826,6 +1829,26 @@ void updateHumidityHistory()
 
         else if (boostState == BOOST_RECOVERY) {
 
+            // Manuelle Abbruch-Sperre: alte Referenz bleibt maßgeblich.
+            if (boostRestartLocked) {
+                float lockReleaseLimit = floor(
+                    boostReferenceHumidity + boostConfig.offThreshold
+                );
+
+                if (currentHumidity <= lockReleaseLimit) {
+                    boostRestartLocked = false;
+                    Serial.println();
+                    Serial.println(">>> Ursprüngliche BOOST-Ausschaltschwelle unterschritten.");
+                    Serial.println(">>> Wiedereinschaltsperre aufgehoben; RECOVERY läuft normal weiter.");
+                } else {
+                    addHumiditySample(currentHumidity);
+                    Serial.print(">>> Manuelle BOOST-Sperre aktiv bis höchstens ");
+                    Serial.print(lockReleaseLimit, 0);
+                    Serial.println(" % rF.");
+                    return;
+                }
+            }
+
             // Die alte BOOST-Referenz bleibt auch während
             // RECOVERY die Entscheidungsbasis.
             float recoveryBoostOnLimit =
@@ -3115,13 +3138,17 @@ void handleStatus()
 
         } else if (boostState == BOOST_RECOVERY) {
 
-            nextLimit =
-                ceil(
-                    boostReferenceHumidity +
-                    boostConfig.onThreshold
+            if (boostRestartLocked) {
+                nextLimit = floor(
+                    boostReferenceHumidity + boostConfig.offThreshold
                 );
-
-            nextLimitLabel = "BOOST-Einschaltgrenze";
+                nextLimitLabel = "Sperre lösen bei";
+            } else {
+                nextLimit = ceil(
+                    boostReferenceHumidity + boostConfig.onThreshold
+                );
+                nextLimitLabel = "BOOST-Einschaltgrenze";
+            }
         }
     }
 
@@ -3150,6 +3177,9 @@ void handleStatus()
     json += ",\"state\":\"";
     json += boostStateName(boostState);
     json += "\"";
+
+    json += ",\"boostRestartLocked\":";
+    json += boostRestartLocked ? "true" : "false";
 
     json += ",\"valloxProfile\":\"";
     json += valloxProfileName(currentValloxProfile);
@@ -3519,6 +3549,10 @@ void handleRoot()
     html += "Nächster planmäßiger Restart: <span id='next-restart'>-</span>";
     html += "</p>";
 
+    html += "<p id='boost-lock-status' class='small' style='display:none; color:#b96819; font-weight:bold;'>";
+    html += "BOOST manuell beendet – Wiedereinschalten gesperrt.";
+    html += "</p>";
+
     html += "<p id='status-error' class='error' style='display:none'>";
     html += "Status momentan nicht erreichbar.";
     html += "</p>";
@@ -3540,6 +3574,11 @@ void handleRoot()
     html += "<form action='/test-home' method='POST' style='display:inline-block;'>";
     html += "<button type='submit' class='button'>HOME senden</button>";
     html += "</form>";
+    html += "<form action='/end-boost-now' method='POST' style='margin-top:12px;'>";
+    html += "<button type='submit' style='width:100%; background:#d97706; color:#fff; border:0; font-weight:bold;'>";
+    html += "&#9209; END BOOST NOW";
+    html += "</button>";
+    html += "</form>";
     html += "</div>";
 
     html += "<div class='card'>";
@@ -3557,6 +3596,7 @@ void handleRoot()
     html += "document.getElementById('next-limit-label').textContent = d.nextLimitLabel || 'BOOST-Grenze';";
     html += "document.getElementById('next-limit').textContent = d.nextLimit === null ? '-' : Math.round(d.nextLimit) + ' %';";
     html += "document.getElementById('state').textContent = d.state;";
+    html += "document.getElementById('boost-lock-status').style.display = d.boostRestartLocked ? 'block' : 'none';";
     html += "document.getElementById('vallox-profile').textContent = d.valloxProfile;";
     html += "document.getElementById('history').textContent = d.historyMinutes.toFixed(1) + ' min / ' + d.historySamples + ' Werte';";
     html += "document.getElementById('system-time').textContent = d.systemTime || '-';";
@@ -3595,6 +3635,49 @@ void handleValloxBoostTest()
         Serial.println("Vallox-BOOST-Test erfolgreich.");
     } else {
         Serial.println("Vallox-BOOST-Test fehlgeschlagen.");
+    }
+
+    server.sendHeader("Location", "/");
+    server.send(303, "text/plain", "Zurück zur Hauptseite");
+}
+
+
+void handleEndBoostNow()
+{
+    if (boostState != BOOST_ACTIVE) {
+        Serial.println("END BOOST NOW: Kein automatischer BOOST aktiv; keine Aktion.");
+        server.sendHeader("Location", "/");
+        server.send(303, "text/plain", "Kein aktiver BOOST");
+        return;
+    }
+
+    ValloxProfile restoreProfile = previousValloxProfile;
+    if (restoreProfile == VALLOX_PROFILE_BOOST ||
+        restoreProfile == VALLOX_PROFILE_UNKNOWN) {
+        restoreProfile = VALLOX_PROFILE_HOME;
+    }
+
+    Serial.println();
+    Serial.println("=== END BOOST NOW ===");
+    Serial.print("Stelle ursprüngliches Profil wieder her: ");
+    Serial.println(valloxProfileName(restoreProfile));
+
+    if (setValloxProfile(restoreProfile, previousValloxProfileTimer)) {
+        currentValloxProfile = restoreProfile;
+        boostState = BOOST_RECOVERY;
+        recoveryStartedAt = millis();
+        boostRestartLocked = true;
+
+        Serial.println("BOOST manuell beendet.");
+        Serial.println("Wiedereinschalten bis zur ursprünglichen Ausschaltschwelle gesperrt.");
+        Serial.print("Ursprüngliche Referenz: ");
+        Serial.print(boostReferenceHumidity, 1);
+        Serial.println(" % rF");
+        Serial.print("Sperre wird bei höchstens ");
+        Serial.print(floor(boostReferenceHumidity + boostConfig.offThreshold), 0);
+        Serial.println(" % rF aufgehoben.");
+    } else {
+        Serial.println("FEHLER: Vallox-Profilwechsel nicht bestätigt. BOOST-Zustand bleibt unverändert.");
     }
 
     server.sendHeader("Location", "/");
@@ -4772,6 +4855,8 @@ void startWebServer()
     server.on("/test-boost", HTTP_POST, handleValloxBoostTest);
 
     server.on("/test-home", HTTP_POST, handleValloxHomeTest);
+
+    server.on("/end-boost-now", HTTP_POST, handleEndBoostNow);
 
     server.on("/setup", HTTP_GET, handleSetup);
 
