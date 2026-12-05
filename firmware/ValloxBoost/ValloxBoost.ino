@@ -85,6 +85,10 @@ const float DEFAULT_BOOST_OFF_THRESHOLD = 1.0;
 const unsigned long DEFAULT_INTERVAL_SECONDS = 60;
 const unsigned long DEFAULT_HISTORY_MINUTES = 15;
 
+// Mindestanzahl erfolgreicher Messwerte für eine gültige Vergleichshistorie.
+// Zusätzlich muss der konfigurierte Vergleichszeitraum zeitlich abgedeckt sein.
+const int MINIMUM_HUMIDITY_SAMPLES = 5;
+
 const int HUMIDITY_HISTORY_MAX_SAMPLES = 400;
 
 BoostConfig boostConfig;
@@ -954,6 +958,29 @@ float getHistoryDurationMinutes()
 }
 
 
+bool isHumidityHistoryReady()
+{
+    cleanupHumidityHistory();
+
+    if (humidityHistoryCount < MINIMUM_HUMIDITY_SAMPLES) {
+        return false;
+    }
+
+    if (humidityHistoryCount < MINIMUM_HUMIDITY_SAMPLES) {
+        return false;
+    }
+
+    unsigned long historyDurationMs =
+        humidityHistory[humidityHistoryCount - 1].timestamp -
+        humidityHistory[0].timestamp;
+
+    unsigned long requiredHistoryMs =
+        boostConfig.historyMinutes * 60UL * 1000UL;
+
+    return historyDurationMs >= requiredHistoryMs;
+}
+
+
 bool isRecoveryHistoryRebuilt()
 {
     cleanupHumidityHistory();
@@ -1613,7 +1640,20 @@ void updateHumidityHistory()
             Serial.print(boostOnLimit, 0);
             Serial.println(" % rF");
 
-            if (currentHumidity >= boostOnLimit) {
+            if (!isHumidityHistoryReady()) {
+                Serial.print("Historie noch nicht freigegeben: ");
+                Serial.print(humidityHistoryCount);
+                Serial.print(" von mindestens ");
+                Serial.print(MINIMUM_HUMIDITY_SAMPLES);
+                Serial.print(" Messwerten; zeitliche Abdeckung: ");
+                Serial.print(getHistoryDurationMinutes(), 1);
+                Serial.print(" von ");
+                Serial.print(boostConfig.historyMinutes);
+                Serial.println(" Minuten.");
+            }
+
+            if (isHumidityHistoryReady() &&
+                currentHumidity >= boostOnLimit) {
 
                 // Die Referenz wird genau jetzt eingefroren.
                 // Der auslösende aktuelle Messwert wird NICHT
