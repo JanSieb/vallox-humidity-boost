@@ -72,4 +72,12 @@ Die Werte sind Startwerte und sollten an Gebäude, Lüftungsanlage und typische 
 - **BOOST:** Die Vallox wird auf BOOST gehalten, solange die Ausschaltbedingung noch nicht erfüllt ist. Die Vergleichsreferenz bleibt eingefroren.
 - **RECOVERY:** Das vorherige Vallox-Profil ist wiederhergestellt. Die alte Referenz bleibt noch Entscheidungsbasis, damit ein erneuter Feuchtigkeitssprung (z. B. eine zweite Dusche) wieder BOOST auslösen kann.
 
+### END BOOST NOW
+
+Auf der Hauptseite beendet die orange Schaltfläche **END BOOST NOW** einen laufenden automatischen BOOST vorzeitig. Nach erfolgreicher Bestätigung des Vallox-Profilwechsels wird das ursprüngliche Profil wiederhergestellt und die Wiedereinschaltung gesperrt.
+
+Die Sperre verwendet unverändert die Referenz des abgebrochenen BOOST-Ereignisses. Erst wenn eine erfolgreiche Feuchtemessung die ursprüngliche Ausschaltschwelle erreicht oder unterschreitet, wird die Sperre aufgehoben. Anschließend läuft RECOVERY normal weiter. Während der Sperre wird auch ein erneuter BOOST durch die automatische RECOVERY-Wiedereinschaltlogik verhindert.
+
+Der manuelle Abbruchzustand ist nur im RAM gespeichert. Nach einem Neustart startet die Firmware wie bisher mit einer frischen Messhistorie; die Mindestanzahl und zeitliche Abdeckung verhindern einen sofortigen BOOST-Start.
+
 Der interne Steuerungszustand wird nach einem Neustart nicht aus dem RAM rekonstruiert. Die Firmware startet mit einer frischen Messhistorie.
