@@ -116,7 +116,7 @@ const int GRAPH_HISTORY_MAX_POINTS = 24 * 60;
 const int GRAPH_BUCKET_COUNT = 3;
 const int GRAPH_RH_DEFAULT_MIN = 40;
 const int GRAPH_RH_DEFAULT_MAX = 60;
-const int GRAPH_X_AXIS_LABEL_INTERVAL_HOURS = 2;
+const int GRAPH_X_AXIS_LABEL_INTERVAL_HOURS = 3;
 
 struct GraphPoint {
     uint32_t timestamp;
