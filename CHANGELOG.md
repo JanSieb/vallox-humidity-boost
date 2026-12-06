@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+- Setup-Modus über persistenten Boot-Zähler: Aktivierung ab drei Neustarts vor Ablauf von jeweils 10 Sekunden Uptime; Rücksetzung des Zählers erst nach 10 Sekunden.
+- Setup-Access-Point mit gemeinsamem Passwort `vallox123` und maximal 3 Minuten Laufzeit.
+- Nach Ablauf des Setup-AP erneuter Verbindungsversuch mit gespeicherten WLAN-Daten.
+- Unbegrenzte, nicht blockierende WLAN-Wiederverbindungsversuche im Abstand von 30 Sekunden; kein automatischer Wechsel in den Setup-Modus bei WLAN-Ausfall.
+- Vallox-IP-Suchbereich auf die vollständige Host-Range 1 bis 255 erweitert.
+
 - BOOST-Freigabe erst bei mindestens 5 erfolgreichen Messwerten und vollständiger zeitlicher Abdeckung der Vergleichshistorie.
 - Hauptseiten-Schaltfläche **END BOOST NOW** beendet einen laufenden BOOST und sperrt die automatische Wiedereinschaltung bis zur ursprünglichen Ausschaltschwelle.
 - Mindestanzahl über die globale Firmware-Konstante `MINIMUM_HUMIDITY_SAMPLES` änderbar.
