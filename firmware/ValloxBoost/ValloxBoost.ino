@@ -4918,7 +4918,7 @@ void setup()
     // Den persistenten Zähler möglichst früh in jedem Boot erhöhen.
     Preferences bootPreferences;
     bootPreferences.begin("bootseq", false);
-    bootSequenceCount = bootPreferences.getInt("count", 0) + 1;
+    bootSequenceCount = min(SETUP_BOOT_THRESHOLD, bootPreferences.getInt("count", 0) + 1);
     bootPreferences.putInt("count", bootSequenceCount);
     bootPreferences.end();
 
