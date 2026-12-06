@@ -41,7 +41,7 @@ Die verwendeten Board-Einstellungen können je nach ESP32-C3-Platinenrevision un
 3. `ValloxBoost.ino` kompilieren und auf den ESP laden.
 4. Den seriellen Monitor mit 115200 Baud öffnen.
 
-Beim ersten Start sind noch keine WLAN-Zugangsdaten gespeichert. Der ESP startet deshalb im Setup-Modus.
+Beim ersten Start sind noch keine WLAN-Zugangsdaten gespeichert. Der ESP startet deshalb im Setup-Modus. Der Setup-AP ist maximal 3 Minuten aktiv. Wird dieses Zeitfenster verpasst, kann der Setup-Modus jederzeit erneut durch drei schnelle Neustarts ausgelöst werden.
 
 ## 4. Mit dem Setup-WLAN verbinden
 
