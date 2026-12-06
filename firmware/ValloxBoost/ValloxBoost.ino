@@ -768,7 +768,6 @@ void startSystemTime()
     );
 
     systemTimeValid = false;
-    restartInfoRecorded = false;
 
     Serial.println("NTP-Zeitsynchronisation läuft im Hintergrund.");
 }
