@@ -68,12 +68,13 @@ Im Normalbetrieb ist die Oberfläche über mDNS erreichbar:
 
 Je nach Netzwerk und Endgerät funktioniert mDNS nicht überall zuverlässig. In diesem Fall kann die im Router angezeigte IP-Adresse des ESP direkt im Browser verwendet werden.
 
-Beim ersten Start oder wenn keine gültigen WLAN-Daten gespeichert sind, stellt der ESP einen eigenen Setup-Access-Point bereit:
+Beim ersten Start ohne gespeicherte WLAN-Daten stellt der ESP einen Setup-Access-Point bereit. Er kann außerdem bewusst durch drei schnelle Neustarts aktiviert werden: Wird der ESP innerhalb von jeweils weniger als 10 Sekunden erneut gestartet, öffnet er beim dritten Start den Setup-AP. Der Boot-Zähler wird erst nach 10.000 ms Uptime zurückgesetzt.
 
 - WLAN-Name: `Vallox-Setup-<Gerätekennung>`
+- WLAN-Passwort: `vallox123` (für alle Geräte gleich)
 - Setup-Adresse: `http://192.168.4.1`
 
-Der Setup-Access-Point ist derzeit **nicht durch ein WLAN-Passwort geschützt** und nur während der Einrichtung aktiv. Im Normalbetrieb arbeitet der ESP ausschließlich als WLAN-Client. Hinweise dazu stehen unter [Sicherheit und Grenzen](docs/security.md).
+Der Setup-Access-Point wird nach spätestens 3 Minuten abgeschaltet. Sind WLAN-Daten gespeichert, versucht der ESP danach die Verbindung mit diesen Daten. Bei einem normalen WLAN-Verbindungsverlust versucht er unbegrenzt alle 30 Sekunden erneut, sich zu verbinden. Ein fehlgeschlagener Verbindungsversuch aktiviert niemals automatisch den Setup-AP. Hinweise dazu stehen unter [Sicherheit und Grenzen](docs/security.md).
 
 ## Standardwerte
 
