@@ -6,18 +6,19 @@ Die aktuelle Firmware stellt eine Weboberfläche auf HTTP-Port 80 bereit.
 
 **Derzeit gibt es keine Benutzeranmeldung und keine HTTPS-Verschlüsselung.** Wer Zugriff auf die Weboberfläche im lokalen Netzwerk hat, kann auch die dort angebotenen Steuerungsfunktionen aufrufen.
 
-Der Setup-Access-Point ist derzeit offen und nicht mit einem WLAN-Passwort geschützt. Er wird nur im Einrichtungsmodus gestartet und nach erfolgreicher Verbindung mit dem Heim-WLAN abgeschaltet. Im Normalbetrieb arbeitet der ESP ausschließlich als WLAN-Client und stellt keinen zusätzlichen Access-Point bereit.
+Der Setup-Access-Point ist mit dem festen WPA2-Passwort `vallox123` geschützt. Dieses Passwort ist bei allen Geräten identisch und daher kein individuelles Gerätegeheimnis. Der AP wird beim Erststart ohne gespeicherte WLAN-Daten oder nach drei schnellen Neustarts aktiviert und nach spätestens 3 Minuten abgeschaltet. Nach erfolgreicher WLAN-Einrichtung wird er bereits vorher beendet. Im Normalbetrieb arbeitet der ESP ausschließlich als WLAN-Client.
 
 Daraus folgen diese Empfehlungen:
 
 - Den ESP nur in einem vertrauenswürdigen Heimnetz betreiben.
 - Das Heim-WLAN selbst mit einem sicheren Passwort schützen.
-- Den offenen Setup-Access-Point nur während der Einrichtung verwenden. Nach erfolgreicher WLAN-Verbindung wird er abgeschaltet.
+- Das gemeinsame Setup-AP-Passwort `vallox123` nicht als Schutz vor gezielten Angriffen betrachten; es ist ein einfacher Zugangsschutz, kein individuelles Gerätepasswort.
+- Setup-Modus bewusst durch drei Neustarts innerhalb der 10-Sekunden-Fenster auslösen. Der AP wird nach spätestens 3 Minuten beendet.
 - Keine Portweiterleitung aus dem Internet auf den ESP einrichten.
 - Den ESP nicht in ein öffentliches oder untrusted WLAN aufnehmen.
 - Vor Weitergabe an Dritte gespeicherte WLAN-Zugangsdaten und Vallox-IP löschen.
 
-Die Weboberfläche verwendet unverschlüsseltes HTTP. Zugangsdaten, die bei der Einrichtung übermittelt werden, sind daher nicht gegen Mitschneiden durch andere Teilnehmer desselben WLANs geschützt.
+Die Weboberfläche verwendet unverschlüsseltes HTTP. Zugangsdaten, die bei der Einrichtung übermittelt werden, sind daher nicht gegen Mitschneiden durch andere Teilnehmer desselben WLANs geschützt. Der Setup-AP verwendet zwar WPA2, aber das Passwort ist für alle Geräte gleich.
 
 ## Auswirkungen auf die Lüftungsanlage
 
@@ -48,7 +49,7 @@ Die Funkreichweite muss am endgültigen Montageort geprüft werden. Eine zuverl�
 
 - Bisher nur eine Vallox-Modell-/Firmwarekombination praktisch erprobt.
 - Keine Authentifizierung und kein HTTPS.
-- Setup-Access-Point ohne Passwort; er ist nur während der Einrichtung aktiv und wird nach erfolgreicher WLAN-Verbindung abgeschaltet.
+- Setup-Access-Point mit gemeinsamem Passwort `vallox123`; Aktivierung beim Erststart ohne WLAN-Daten oder durch drei schnelle Neustarts, automatische Abschaltung nach spätestens 3 Minuten.
 - Diagrammverlauf nur im RAM, maximal 24 Stunden.
 - mDNS-Adresse `vallox-boost.local` wird nicht von jedem Netzwerk oder Endgerät zuverlässig unterstützt; die IP-Adresse kann als Alternative verwendet werden.
 - WLAN-Reichweite des ESP32-C3 Super Mini ohne externe Antenne muss vor Ort geprüft werden.
