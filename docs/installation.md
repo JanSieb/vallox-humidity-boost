@@ -45,11 +45,11 @@ Beim ersten Start sind noch keine WLAN-Zugangsdaten gespeichert. Der ESP startet
 
 ## 4. Mit dem Setup-WLAN verbinden
 
-Der ESP stellt einen eigenen Access-Point bereit:
+Der ESP stellt einen geschützten Access-Point bereit:
 
 - WLAN-Name: `Vallox-Setup-<Gerätekennung>`
+- WLAN-Passwort: `vallox123` (bei allen Geräten gleich)
 - IP-Adresse: `192.168.4.1`
-- WLAN-Passwort: derzeit keines (offener Access-Point)
 
 Mit diesem WLAN verbinden und im Browser folgende Adresse öffnen:
 
@@ -66,7 +66,7 @@ Falls das Gerät nicht automatisch eine Einrichtungsseite öffnet, die Adresse m
 
 Die Zugangsdaten werden im nichtflüchtigen Speicher des ESP32 abgelegt und bleiben bei einem Stromausfall erhalten.
 
-Wenn die Verbindung nicht gelingt, bleibt der Setup-Modus verfügbar. WLAN-Name und Passwort können dann erneut eingegeben werden.
+Wenn die Verbindung nicht gelingt, bleibt der Setup-AP bis zum Ablauf seiner maximalen Laufzeit von 3 Minuten verfügbar. Danach wird er abgeschaltet. Der ESP versucht anschließend mit den gespeicherten Zugangsdaten die Verbindung herzustellen und wiederholt Verbindungsversuche bei Bedarf alle 30 Sekunden. Ein fehlgeschlagener WLAN-Verbindungsversuch öffnet den Setup-AP nicht automatisch erneut.
 
 ## 6. Vallox-Anlage verbinden
 
@@ -107,7 +107,13 @@ Vor einem unbeaufsichtigten Betrieb sollte die Anlage unter Beobachtung getestet
 
 Die aktuelle Firmware enthält außerdem manuelle Diagnosefunktionen zum Umschalten zwischen BOOST und HOME. Diese sind als Testhilfe gedacht und sollten nicht versehentlich betätigt werden.
 
-## 9. Neustart und Rücksetzen
+## 9. Neustart und erneuter Setup-Aufruf
+
+Bei gespeicherten WLAN-Daten kann der Setup-Modus bewusst aktiviert werden, indem der ESP dreimal kurz hintereinander neu gestartet wird: Nach jedem Start muss die Stromversorgung innerhalb von 10 Sekunden erneut unterbrochen werden. Beim dritten Start (Boot-Zählerstand mindestens 3) öffnet der ESP den Setup-AP für maximal 3 Minuten. Der Zähler wird erst nach 10.000 ms Uptime zurückgesetzt.
+
+Bei einem normalen WLAN-Ausfall bleibt der ESP im Client-Modus und versucht alle 30 Sekunden erneut, die gespeicherte Verbindung herzustellen. Er wechselt dabei nicht automatisch in den Setup-Modus.
+
+## 10. Neustart und Rücksetzen
 
 WLAN-Zugangsdaten, Vallox-IP und BOOST-Konfiguration werden dauerhaft gespeichert. Die Messhistorie und der Diagrammverlauf liegen im RAM und beginnen nach einem Neustart neu.
 
