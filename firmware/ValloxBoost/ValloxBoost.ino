@@ -4915,8 +4915,7 @@ void setup()
 
     Serial.begin(115200);
 
-    delay(1000);
-
+    // Den persistenten Zähler möglichst früh in jedem Boot erhöhen.
     Preferences bootPreferences;
     bootPreferences.begin("bootseq", false);
     bootSequenceCount = bootPreferences.getInt("count", 0) + 1;
@@ -4925,6 +4924,8 @@ void setup()
 
     Serial.print("Boot-Sequenz-Zähler: ");
     Serial.println(bootSequenceCount);
+
+    delay(1000);
 
     loadBoostConfig();
 
