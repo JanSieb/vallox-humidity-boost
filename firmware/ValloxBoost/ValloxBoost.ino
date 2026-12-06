@@ -38,6 +38,11 @@ using namespace websockets;
 // ============================================================
 
 const char* AP_PREFIX = "Vallox-Setup-";
+const char* AP_PASSWORD = "vallox123";
+const unsigned long BOOT_COUNTER_RESET_MS = 10000;
+const unsigned long SETUP_AP_TIMEOUT_MS = 180000;
+const unsigned long WIFI_RECONNECT_INTERVAL_MS = 30000;
+const int SETUP_BOOT_THRESHOLD = 3;
 
 const byte DNS_PORT = 53;
 
@@ -59,11 +64,19 @@ DNSServer dnsServer;
 Preferences preferences;
 
 bool setupMode = false;
+bool setupApTimedOut = false;
+bool bootCounterReset = false;
+bool networkServicesStarted = false;
+bool restartInfoRecorded = false;
+int bootSequenceCount = 0;
+unsigned long bootStartedAt = 0;
+unsigned long setupApStartedAt = 0;
+unsigned long lastWiFiReconnectAttempt = 0;
 
 bool valloxScanActive = false;
 int valloxScanCurrent = 1;
-int valloxScanStart = 165;
-int valloxScanEnd = 175;
+int valloxScanStart = 1;
+int valloxScanEnd = 255;
 
 IPAddress valloxScanFoundIP;
 String valloxScanStatus = "";
@@ -754,30 +767,10 @@ void startSystemTime()
         NTP_SERVER_2
     );
 
-    struct tm timeinfo;
+    systemTimeValid = false;
+    restartInfoRecorded = false;
 
-    if (getLocalTime(&timeinfo, 10000)) {
-
-        systemTimeValid = true;
-
-        recordCurrentRestart();
-
-        Serial.print("Systemzeit: ");
-        Serial.println(
-            getSystemTimeString()
-        );
-
-    } else {
-
-        systemTimeValid = false;
-
-        Serial.println(
-            "NTP-Zeitsynchronisation zunächst nicht verfügbar."
-        );
-        Serial.println(
-            "Die Systemzeit wird später erneut geprüft."
-        );
-    }
+    Serial.println("NTP-Zeitsynchronisation läuft im Hintergrund.");
 }
 
 
@@ -791,6 +784,11 @@ void checkDailyReboot()
     }
 
     systemTimeValid = true;
+
+    if (!restartInfoRecorded) {
+        recordCurrentRestart();
+        restartInfoRecorded = true;
+    }
 
     if (timeinfo.tm_hour != DAILY_REBOOT_HOUR ||
         timeinfo.tm_min != DAILY_REBOOT_MINUTE) {
@@ -2560,7 +2558,9 @@ void startSetupMode()
 
     String apName = getAPName();
 
-    WiFi.softAP(apName.c_str());
+    WiFi.softAP(apName.c_str(), AP_PASSWORD);
+    setupApStartedAt = millis();
+    setupApTimedOut = false;
 
     IPAddress apIP = WiFi.softAPIP();
 
@@ -4895,9 +4895,11 @@ void startWebServer()
 void WiFiEvent(WiFiEvent_t event, WiFiEventInfo_t info)
 {
     if (event == ARDUINO_EVENT_WIFI_STA_DISCONNECTED) {
+        networkServicesStarted = false;
         Serial.print(">>> WLAN DISCONNECTED, Reason Code: ");
         Serial.println(info.wifi_sta_disconnected.reason);
-    }}
+    }
+}
 
 
 
@@ -4907,6 +4909,7 @@ void WiFiEvent(WiFiEvent_t event, WiFiEventInfo_t info)
 
 void setup()
 {
+    bootStartedAt = millis();
     bootResetReason = esp_reset_reason();
 
     loadRestartInfo();
@@ -4914,6 +4917,15 @@ void setup()
     Serial.begin(115200);
 
     delay(1000);
+
+    Preferences bootPreferences;
+    bootPreferences.begin("bootseq", false);
+    bootSequenceCount = bootPreferences.getInt("count", 0) + 1;
+    bootPreferences.putInt("count", bootSequenceCount);
+    bootPreferences.end();
+
+    Serial.print("Boot-Sequenz-Zähler: ");
+    Serial.println(bootSequenceCount);
 
     loadBoostConfig();
 
@@ -4960,61 +4972,22 @@ WiFi.onEvent(WiFiEvent);
     String password;
 
 
-    if (loadConfig(ssid, password)) {
+    bool hasWiFiConfig = loadConfig(ssid, password);
 
-        Serial.println(
-            "Gespeicherte WLAN-Konfiguration gefunden."
-        );
-
-        setupMode = false;
-
-        if (connectToWiFi()) {
-
-            startSystemTime();
-
-            populateGraphDummyData();
-
-            startMDNS();
-
-            Serial.println();
-            Serial.println("========================================");
-            Serial.println("Normalbetrieb");
-            Serial.println("========================================");
-
-            Serial.print("IP: ");
-            Serial.println(WiFi.localIP());
-
-            Serial.print("mDNS: http://");
-            Serial.print(MDNS_HOSTNAME);
-            Serial.println(".local/");
-
-        } else {
-
-            Serial.println();
-            Serial.println(
-                "WLAN-Verbindung fehlgeschlagen."
-            );
-
-            Serial.println(
-                "Wechsle in den Setup-Modus."
-            );
-
-            startSetupMode();
-        }
-
-    } else {
-
-        Serial.println(
-            "Keine WLAN-Konfiguration gefunden."
-        );
-
-        Serial.println(
-            "Starte Setup-Modus."
-        );
-
+    if (bootSequenceCount >= SETUP_BOOT_THRESHOLD) {
+        Serial.println("Drei oder mehr schnelle Starts erkannt: Setup-AP wird aktiviert.");
         startSetupMode();
+    } else if (!hasWiFiConfig) {
+        Serial.println("Keine WLAN-Konfiguration gefunden: Setup-AP wird aktiviert.");
+        startSetupMode();
+    } else {
+        Serial.println("Gespeicherte WLAN-Konfiguration gefunden.");
+        setupMode = false;
+        WiFi.mode(WIFI_STA);
+        WiFi.begin(ssid.c_str(), password.c_str());
+        lastWiFiReconnectAttempt = millis();
+        Serial.println("Erster WLAN-Verbindungsversuch gestartet (nicht blockierend).");
     }
-
 
     startWebServer();
 }
@@ -5026,14 +4999,72 @@ WiFi.onEvent(WiFiEvent);
 
 void loop()
 {
+    const unsigned long now = millis();
+
+    if (!bootCounterReset &&
+        now - bootStartedAt >= BOOT_COUNTER_RESET_MS) {
+        Preferences bootPreferences;
+        bootPreferences.begin("bootseq", false);
+        bootPreferences.putInt("count", 0);
+        bootPreferences.end();
+        bootSequenceCount = 0;
+        bootCounterReset = true;
+        Serial.println("Boot-Sequenz-Zähler nach 10 Sekunden Uptime zurückgesetzt.");
+    }
+
     server.handleClient();
 
     if (setupMode) {
         dnsServer.processNextRequest();
-    } else {
+
+        if (!setupApTimedOut &&
+            now - setupApStartedAt >= SETUP_AP_TIMEOUT_MS) {
+            Serial.println("Setup-AP-Zeitlimit erreicht (3 Minuten).");
+            dnsServer.stop();
+            WiFi.softAPdisconnect(true);
+            WiFi.mode(WIFI_STA);
+            setupMode = false;
+            setupApTimedOut = true;
+
+            String ssid;
+            String password;
+            if (loadConfig(ssid, password)) {
+                WiFi.begin(ssid.c_str(), password.c_str());
+                lastWiFiReconnectAttempt = now;
+                Serial.println("WLAN-Verbindungsversuch mit gespeicherten Daten gestartet.");
+            } else {
+                Serial.println("Keine WLAN-Daten gespeichert. Setup-AP bleibt bis zum nächsten bewussten Setup-Aufruf aus.");
+            }
+        }
+    }
+
+    if (!setupMode) {
         checkDailyReboot();
         processGraphHistory();
-        updateHumidityHistory();
+
+        if (WiFi.status() == WL_CONNECTED) {
+            if (!networkServicesStarted) {
+                networkServicesStarted = true;
+                startSystemTime();
+                startMDNS();
+                populateGraphDummyData();
+                Serial.print("WLAN verbunden. IP: ");
+                Serial.println(WiFi.localIP());
+            }
+            updateHumidityHistory();
+        } else {
+            networkServicesStarted = false;
+            if (now - lastWiFiReconnectAttempt >= WIFI_RECONNECT_INTERVAL_MS) {
+                String ssid;
+                String password;
+                if (loadConfig(ssid, password)) {
+                    Serial.println("WLAN getrennt – neuer Verbindungsversuch.");
+                    WiFi.mode(WIFI_STA);
+                    WiFi.begin(ssid.c_str(), password.c_str());
+                }
+                lastWiFiReconnectAttempt = now;
+            }
+        }
     }
 
     delay(2);
