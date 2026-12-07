@@ -38,9 +38,11 @@ Der bisher erprobte Aufbau besteht aus:
 - USB-Netzteil und passendes USB-Kabel
 - Vallox-Lüftungsanlage im selben lokalen Netzwerk
 
-Ein Gehäuse ist optional. Bei der Auswahl eines Gehäuses müssen die konkrete Platinenrevision, die USB-Buchse und die Zugänglichkeit zum Reset-/Boot-Taster berücksichtigt werden.
+Ein Gehäuse ist optional. Im Repository wird ein selbst konstruiertes, zweiteiliges STL-Gehäuse als unverbindlicher Vorschlag bereitgestellt. Es wurde mit den Platinen des Projektentwicklers erprobt; andere ESP32-C3-Super-Mini-Revisionen können abweichende Abmessungen oder Taster-/USB-Positionen haben.
 
-Details: [Hardware und Gehäuse](hardware/hardware.md).
+Wenn das beigefügte Design nicht passt oder andere Gehäuseformen bevorzugt werden, finden sich auf Plattformen wie [Thingiverse](https://www.thingiverse.com/), [MakerWorld](https://makerworld.com/) und [Printables](https://www.printables.com/) zahlreiche alternative ESP32-C3-Super-Mini-Gehäuse. Vor dem Druck die Maße und Ausschnitte mit der eigenen Platine abgleichen.
+
+Details und STL-Dateien: [Hardware und Gehäuse](hardware/hardware.md).
 
 ## Kompatibilität
 
@@ -101,7 +103,7 @@ Bitte vor dem Einsatz lesen: [Sicherheit und Grenzen](docs/security.md).
 
 Insbesondere besitzt die aktuelle Weboberfläche keine Benutzeranmeldung und keine HTTPS-Verschlüsselung. Jeder, der Zugriff auf das Setup-WLAN beziehungsweise auf die Weboberfläche im Heimnetz hat, kann die angebotenen Steuerungsfunktionen aufrufen.
 
-Der ESP sollte deshalb nur in einem vertrauenswürdigen, ausreichend abgesicherten lokalen Netzwerk betrieben werden. Der offene Setup-Access-Point sollte nur während der Einrichtung erreichbar sein.
+Der ESP sollte deshalb nur in einem vertrauenswürdigen, ausreichend abgesicherten lokalen Netzwerk betrieben werden. Der Setup-Access-Point sollte nur während der Einrichtung erreichbar sein.
 
 Die Firmware wurde nicht für sicherheitskritische Lüftungs- oder Brandschutzfunktionen entwickelt. Bestehende Schutz- und Sicherheitsfunktionen der Lüftungsanlage dürfen nicht ersetzt oder beeinträchtigt werden.
 
@@ -114,6 +116,7 @@ firmware/
 
 hardware/
   hardware.md           Hardwareübersicht
+  case/                 Optionale 3D-Gehäuse-STLs
 
 docs/
   installation.md       Installation und Inbetriebnahme
