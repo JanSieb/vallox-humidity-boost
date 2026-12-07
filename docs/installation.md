@@ -122,3 +122,10 @@ WLAN-Zugangsdaten, Vallox-IP und BOOST-Konfiguration werden dauerhaft gespeicher
 Die Firmware führt bei gültiger Systemzeit täglich um 00:05 Uhr (deutsche Lokalzeit, inklusive Sommerzeit) einen Neustart aus.
 
 Ein Zurücksetzen der Konfiguration sollte nur durchgeführt werden, wenn die Zugangsdaten oder die gespeicherte Zuordnung bewusst gelöscht werden sollen. Die genauen Auswirkungen der Reset-Funktion bitte vor Verwendung in der Firmware prüfen.
+
+
+## Lizenz und eigene Anpassungen
+
+Das Projekt und das optionale Gehäuse dürfen für nichtkommerzielle Zwecke angepasst und weitergegeben werden. Für die Firmware gilt die PolyForm Noncommercial License 1.0.0, für Dokumentation und Gehäuse CC BY-NC 4.0. Die vollständigen Hinweise stehen in der [Lizenzübersicht](../LICENSES.md).
+
+Das mitgelieferte Gehäuse ist nur ein Vorschlag und wurde mit den Platinen des Projektentwicklers erprobt. Wenn es mit dem eigenen Board nicht passt oder eine andere Bauform gewünscht ist, können eigene Anpassungen vorgenommen oder alternative Modelle auf Thingiverse, MakerWorld und Printables gesucht werden. Bitte bei fremden Modellen immer deren jeweilige Lizenz beachten.

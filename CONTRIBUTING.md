@@ -27,3 +27,13 @@ Bitte möglichst folgende Informationen angeben:
 ## Kompatibilitätsmeldungen
 
 Ein weiterer Vallox-Modelltyp sollte erst dann als unterstützt dokumentiert werden, wenn Verbindung, Messwertauslesung, Profilwechsel, Readback und Wiederherstellung des vorherigen Profils praktisch geprüft wurden.
+
+
+## Lizenz bei Beiträgen
+
+Mit einem Beitrag stellst du sicher, dass du die nötigen Rechte daran besitzt und der Veröffentlichung unter den für den jeweiligen Projektbereich geltenden Bedingungen zustimmst:
+
+- Firmware und Software: PolyForm Noncommercial License 1.0.0
+- Dokumentation, Hardware-Unterlagen und 3D-Modelle: CC BY-NC 4.0
+
+Bitte keine Dateien oder Code aus fremden Projekten übernehmen, wenn deren Lizenz eine solche Weitergabe nicht erlaubt. Bei abgeleiteten oder externen Komponenten die Herkunft und Lizenz dokumentieren.

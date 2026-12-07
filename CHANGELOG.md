@@ -32,3 +32,5 @@ Die Firmware enthält unter anderem:
 - NTP-Systemzeit und täglichen Neustart
 - 24-Stunden-Diagramm mit relativer Luftfeuchtigkeit und Lüfterleistung
 - manuelle BOOST-/HOME-Diagnosefunktionen
+
+- Nichtkommerzielle Weiterverwendung und Anpassung des Projekts geregelt: PolyForm Noncommercial 1.0.0 für die Firmware, CC BY-NC 4.0 für Dokumentation und Gehäuse.

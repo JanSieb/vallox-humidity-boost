@@ -128,6 +128,13 @@ CHANGELOG.md            Änderungen am Projekt
 CONTRIBUTING.md         Hinweise für Beiträge
 ```
 
-## Lizenz
+## Lizenz und Weiterverwendung
 
-Für dieses Repository ist derzeit noch keine Open-Source-Lizenz festgelegt. Bis zur Auswahl und Ergänzung einer Lizenz gelten die üblichen urheberrechtlichen Bestimmungen. Bitte nicht davon ausgehen, dass der Code bereits zur Weiterverwendung oder Weiterverbreitung freigegeben ist.
+Das Projekt darf für nichtkommerzielle Zwecke verwendet, angepasst und weitergegeben werden. Es gelten je nach Inhalt unterschiedliche Lizenzen:
+
+- **Firmware und Software:** [PolyForm Noncommercial License 1.0.0](LICENSES/POLYFORM-NONCOMMERCIAL-1.0.0.txt). Änderungen und die Weitergabe angepasster Versionen sind für nichtkommerzielle Zwecke erlaubt.
+- **Dokumentation, Hardware-Unterlagen und 3D-Gehäuse:** [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](LICENSES/CC-BY-NC-4.0.md). Bearbeitung und Weitergabe sind erlaubt, sofern die Urheberschaft genannt, Änderungen kenntlich gemacht und die Materialien nicht kommerziell genutzt werden.
+
+Eine kommerzielle Nutzung, ein kommerzieller Vertrieb oder eine kommerzielle Bereitstellung der lizenzierten Projektbestandteile ist nicht gestattet. Bei Weitergabe bitte die jeweilige Lizenz und den Hinweis auf den Ursprung des Projekts beibehalten.
+
+Die Lizenzen gelten nicht automatisch für externe Bibliotheken, Frameworks, Marken oder sonstige Drittanbieter-Bestandteile. Für diese gelten deren jeweilige Bedingungen.

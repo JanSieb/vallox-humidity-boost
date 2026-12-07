@@ -38,3 +38,8 @@ Wenn dieses Gehäuse nicht zur eigenen Platine passt oder eine andere Form bevor
 Der ESP wird über USB versorgt. Eine elektrische Verbindung zur Vallox-Steuerplatine ist für das hier dokumentierte Konzept nicht vorgesehen. Die Kommunikation mit der Vallox erfolgt über das lokale Netzwerk.
 
 Es dürfen keine Leitungen an interne Vallox-Klemmen angeschlossen werden, sofern dies nicht separat fachgerecht geplant und geprüft wurde.
+
+
+## Lizenz
+
+Die Gehäusedateien in diesem Verzeichnis stehen unter **CC BY-NC 4.0**. Sie dürfen für nichtkommerzielle Zwecke angepasst und weitergegeben werden. Bitte bei Weitergabe den Urheber und das ursprüngliche Projekt nennen, Änderungen kenntlich machen und die [Lizenzbedingungen](../LICENSES/CC-BY-NC-4.0.md) beilegen beziehungsweise verlinken. Kommerzielle Nutzung ist nicht gestattet.
