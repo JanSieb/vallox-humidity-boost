@@ -15,15 +15,22 @@ Die genaue Platinenrevision des ESP32-C3 Super Mini kann je nach Lieferant varii
 
 ## Gehäuse
 
-Ein 3D-gedrucktes Gehäuse ist optional. Bei der Konstruktion sollten berücksichtigt werden:
+Ein 3D-gedrucktes Gehäuse ist optional. Dem Repository sind zwei STL-Dateien eines selbst konstruierten, zweiteiligen Gehäuses beigefügt:
+
+- `ESP32 Case Base V0_1.stl` – Gehäuseunterteil
+- `ESP32 Case Lid V0_2.stl` – Gehäusedeckel
+
+Das Design ist ein unverbindlicher Vorschlag und wurde mit den ESP32-C3-Super-Mini-Platinen des Projektentwicklers praktisch erprobt. Die Passform anderer Platinenrevisionen ist nicht geprüft und kann insbesondere bei Platinenabmessungen, USB-Buchse oder Tasterpositionen abweichen. Vor dem Druck daher die eigene Platine mit den STL-Abmessungen vergleichen und die Passform zunächst testen.
+
+Bei der Konstruktion und Montage sollten außerdem folgende Punkte berücksichtigt werden:
 
 - USB-Anschluss muss auch im eingebauten Zustand erreichbar bleiben.
-- Reset- und Boot-Taster dürfen nicht dauerhaft verdeckt werden.
+- Reset- und Boot-Taster dürfen nicht dauerhaft verdeckt werden, sofern sie für die eigene Platine benötigt werden.
 - Die Platinenantenne sollte nicht direkt von Metall oder leitfähigen Teilen abgeschirmt werden.
 - Das Gehäuse sollte den ESP nicht unnötig thermisch einschließen.
 - Die WLAN-Verbindung muss nach Montage am endgültigen Standort geprüft werden.
 
-Es ist derzeit noch keine geprüfte STL-Datei Bestandteil dieses Repositorys.
+Wenn dieses Gehäuse nicht zur eigenen Platine passt oder eine andere Form bevorzugt wird, gibt es auf 3D-Modell-Plattformen wie [Thingiverse](https://www.thingiverse.com/), [MakerWorld](https://makerworld.com/) und [Printables](https://www.printables.com/) zahlreiche alternative ESP32-C3-Super-Mini-Gehäuse. Auch diese Modelle sollten vor dem Druck auf die konkrete Platinenrevision geprüft werden.
 
 ## Anschluss
 
