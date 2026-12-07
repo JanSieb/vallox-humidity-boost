@@ -11,7 +11,7 @@ Diese Anleitung beschreibt den derzeitigen Stand der Firmware. Die Einrichtung e
 
 Der bisher getestete Aufbau verwendet einen ESP32-C3 Super Mini ohne externe WLAN-Antenne.
 
-Ein 3D-gedrucktes Gehäuse ist optional. Im Repository liegt ein selbst konstruiertes zweiteiliges Gehäuse als STL-Vorschlag. Es wurde mit den Platinen des Projektentwicklers erprobt; bei anderen Platinenrevisionen kann die Passform abweichen. Vor dem Druck die Gehäusemaße mit dem eigenen Board vergleichen. Alternativ bieten Thingiverse, MakerWorld und Printables zahlreiche weitere ESP32-C3-Super-Mini-Gehäuse.
+Ein 3D-gedrucktes Gehäuse ist optional. Ein selbst konstruiertes zweiteiliges Gehäuse wird als [ZIP-Archiv mit beiden STL-Dateien](../hardware/case/ESP32-Case-STL.zip) bereitgestellt. Es wurde mit den Platinen des Projektentwicklers erprobt; bei anderen Platinenrevisionen kann die Passform abweichen. Vor dem Druck die Gehäusemaße mit dem eigenen Board vergleichen. Alternativ bieten Thingiverse, MakerWorld und Printables zahlreiche weitere ESP32-C3-Super-Mini-Gehäuse.
 
 ## 2. Entwicklungsumgebung
 
@@ -30,7 +30,7 @@ Die übrigen verwendeten Bibliotheken gehören zum ESP32-Arduino-Core beziehungs
 2. Unterstützung für ESP32-Boards über den Boardverwalter installieren.
 3. Als Board **ESP32C3 Dev Module** auswählen.
 4. Die Bibliothek **ArduinoWebsockets** installieren.
-5. Die Datei Den Sketch-Ordner `firmware/ValloxBoost/` öffnen beziehungsweise die darin liegende Datei `ValloxBoost.ino` in der Arduino IDE öffnen.
+5. Den Sketch-Ordner `firmware/ValloxBoost/` öffnen beziehungsweise die darin liegende Datei `ValloxBoost.ino` in der Arduino IDE öffnen.
 
 Die verwendeten Board-Einstellungen können je nach ESP32-C3-Platinenrevision und Arduino-Core-Version variieren. Wenn ein Upload nicht funktioniert, zuerst USB-Kabel, Port und Boot-Modus der Platine prüfen.
 
