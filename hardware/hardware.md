@@ -15,8 +15,9 @@ Die genaue Platinenrevision des ESP32-C3 Super Mini kann je nach Lieferant varii
 
 ## Gehäuse
 
-Ein 3D-gedrucktes Gehäuse ist optional. Dem Repository sind zwei STL-Dateien eines selbst konstruierten, zweiteiligen Gehäuses beigefügt:
+Ein 3D-gedrucktes Gehäuse ist optional. Das selbst konstruierte, zweiteilige Gehäuse steht als ZIP-Archiv mit zwei STL-Dateien bereit:
 
+- [ESP32-Case-STL.zip herunterladen](case/ESP32-Case-STL.zip)
 - `ESP32 Case Base V0_1.stl` – Gehäuseunterteil
 - `ESP32 Case Lid V0_2.stl` – Gehäusedeckel
 
