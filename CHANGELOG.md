@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Eigenes, optionales zweiteiliges 3D-Gehäuse als STL-Vorschlag ergänzt; Passform bisher nur mit den Platinen des Projektentwicklers erprobt.
+- Hinweise auf alternative ESP32-C3-Super-Mini-Gehäuse und den Abgleich mit der eigenen Platinenrevision ergänzt.
 - Setup-Modus über persistenten Boot-Zähler: Aktivierung ab drei Neustarts vor Ablauf von jeweils 10 Sekunden Uptime; Rücksetzung des Zählers erst nach 10 Sekunden.
 - Setup-Access-Point mit gemeinsamem Passwort `vallox123` und maximal 3 Minuten Laufzeit.
 - Nach Ablauf des Setup-AP erneuter Verbindungsversuch mit gespeicherten WLAN-Daten.
