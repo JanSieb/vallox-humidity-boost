@@ -11,6 +11,8 @@ Diese Anleitung beschreibt den derzeitigen Stand der Firmware. Die Einrichtung e
 
 Der bisher getestete Aufbau verwendet einen ESP32-C3 Super Mini ohne externe WLAN-Antenne.
 
+Ein 3D-gedrucktes Gehäuse ist optional. Im Repository liegt ein selbst konstruiertes zweiteiliges Gehäuse als STL-Vorschlag. Es wurde mit den Platinen des Projektentwicklers erprobt; bei anderen Platinenrevisionen kann die Passform abweichen. Vor dem Druck die Gehäusemaße mit dem eigenen Board vergleichen. Alternativ bieten Thingiverse, MakerWorld und Printables zahlreiche weitere ESP32-C3-Super-Mini-Gehäuse.
+
 ## 2. Entwicklungsumgebung
 
 Die Firmware wird mit der Arduino IDE erstellt.
