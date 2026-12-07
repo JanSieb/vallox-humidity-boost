@@ -38,11 +38,11 @@ Der bisher erprobte Aufbau besteht aus:
 - USB-Netzteil und passendes USB-Kabel
 - Vallox-Lüftungsanlage im selben lokalen Netzwerk
 
-Ein Gehäuse ist optional. Im Repository wird ein selbst konstruiertes, zweiteiliges STL-Gehäuse als unverbindlicher Vorschlag bereitgestellt. Es wurde mit den Platinen des Projektentwicklers erprobt; andere ESP32-C3-Super-Mini-Revisionen können abweichende Abmessungen oder Taster-/USB-Positionen haben.
+Ein Gehäuse ist optional. Ein selbst konstruiertes, zweiteiliges Gehäuse wird als ZIP-Archiv mit den beiden STL-Dateien [hier zum Download](hardware/case/ESP32-Case-STL.zip) bereitgestellt. Es wurde mit den Platinen des Projektentwicklers erprobt; andere ESP32-C3-Super-Mini-Revisionen können abweichende Abmessungen oder Taster-/USB-Positionen haben.
 
 Wenn das beigefügte Design nicht passt oder andere Gehäuseformen bevorzugt werden, finden sich auf Plattformen wie [Thingiverse](https://www.thingiverse.com/), [MakerWorld](https://makerworld.com/) und [Printables](https://www.printables.com/) zahlreiche alternative ESP32-C3-Super-Mini-Gehäuse. Vor dem Druck die Maße und Ausschnitte mit der eigenen Platine abgleichen.
 
-Details und STL-Dateien: [Hardware und Gehäuse](hardware/hardware.md).
+Weitere Hinweise: [Hardware und Gehäuse](hardware/hardware.md).
 
 ## Kompatibilität
 
@@ -116,7 +116,8 @@ firmware/
 
 hardware/
   hardware.md           Hardwareübersicht
-  case/                 Optionale 3D-Gehäuse-STLs
+  case/
+    ESP32-Case-STL.zip  Optionales 3D-Gehäuse (zwei STL-Dateien)
 
 docs/
   installation.md       Installation und Inbetriebnahme
